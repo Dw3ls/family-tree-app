@@ -1,78 +1,142 @@
-# Aplikasi Silsilah Pohon Keluarga Interaktif
+# 🌳 Aplikasi Silsilah Pohon Keluarga Interaktif (Bani Lambri)
 
-Aplikasi web interaktif untuk memvisualisasikan silsilah garis keturunan keluarga besar lintas generasi dengan kalkulasi hubungan kekerabatan otomatis dan **database lokal SQLite bawaan**, berlandaskan spesifikasi dokumen [prd.md](file:///d:/project/antigravity/family/prd.md).
+Aplikasi web modern dan interaktif untuk memvisualisasikan silsilah garis keturunan keluarga besar lintas generasi, dilengkapi dengan **kalkulasi hubungan kekerabatan otomatis**, **tata letak bebas geser (*drag & drop*) khusus Admin**, dan arsitektur database **SQLite Hybrid (Turso Cloud & Lokal)**.
 
 ---
 
-## 🗄️ Database Lokal (SQLite)
-Aplikasi ini menggunakan **SQLite lokal** (`data/family.db`) sehingga berjalan 100% mandiri (*self-contained*):
-- **Zero Configuration:** Tidak memerlukan instalasi software server database terpisah (bebas instalasi PostgreSQL/MySQL/Docker).
-- **File Database Lokal:** Berkas database disimpan langsung di `data/family.db`.
-- **Relasi & Indeks SQL:** Mendukung query SQL relasional berkinerja tinggi, indeks traversal silsilah keluarga, dan proteksi integritas data.
-- **Penyimpanan Foto Lokal:** Unggahan foto profil langsung disimpan di direktori lokal `public/uploads/`.
-- **Script Inisialisasi & Reset Data:**
-  ```bash
-  node scripts/init-db.mjs
-  ```
+### 🌐 Live Production URL
+Aplikasi ini telah aktif di-deploy dan dapat diakses langsung secara publik di:
+👉 **[https://keluarga-besar-bani-lambri.vercel.app/](https://keluarga-besar-bani-lambri.vercel.app/)**
+
+[![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![Turso SQLite](https://img.shields.io/badge/Database-Turso%20libSQL-00FFE0?style=for-the-badge&logo=sqlite)](https://turso.tech/)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/)
+
+---
+
+## 📸 Tangkapan Layar Aplikasi (*Screenshots*)
+
+### 1. Tampilan Utama Bagan Silsilah & Statistik Keluarga
+Navigasi kanvas tak terbatas (*pan & zoom*), kartu profil sirkuler lintas generasi, konektor ortogonal garis keturunan, dan ringkasan statistik keluarga besar secara *real-time*.
+
+![Tampilan Utama Bagan Silsilah](docs/screenshots/01-tampilan-utama-silsilah.jpg)
+
+---
+
+### 2. Penemu & Kalkulator Hubungan Kekerabatan Otomatis
+Alat analisis graf untuk menghitung sebutan kekerabatan yang akurat antar dua anggota keluarga (misal: *Cucu ke Nenek*, *Paman ke Keponakan*, *Saudara Sepupu*), dilengkapi rincian generasi dan rantai jalur (*breadcrumbs*).
+
+![Kalkulator Kekerabatan Otomatis](docs/screenshots/02-kalkulator-kekerabatan.jpg)
+
+---
+
+### 3. Visualisasi Sorotan Rantai Kekerabatan pada Kanvas
+Saat dua kerabat dipilih, kanvas secara cerdas menyorot garis konektor aktif (*highlight*) yang menghubungkan kedua orang tersebut, sementara cabang keluarga lainnya diredupkan agar alur silsilah terlihat jelas dan mudah dipahami.
+
+![Visualisasi Jalur Kekerabatan](docs/screenshots/03-sorotan-jalur-kekerabatan.jpg)
+
+---
+
+### 4. Manajemen Data Silsilah & Upload Foto (Mode Admin)
+Formulir lengkap bagi Admin untuk menambah anggota baru, mengatur hubungan orang tua dan pasangan, mengunggah foto profil dari komputer/HP (terkompresi otomatis), serta mengelola biodata keluarga.
+
+![Formulir Tambah Anggota Baru](docs/screenshots/04-modal-tambah-anggota.jpg)
+
+---
+
+## 🌟 Fitur-Fitur Unggulan
+
+### 1. Kanvas Pohon Silsilah Interaktif
+- **Node Sirkuler:** Dilengkapi foto profil, indikator gender, status kehidupan (Masih Hidup / Wafat), nama lengkap, nama panggilan, tahun lahir/wafat, dan domisili.
+- **Konektor Ortogonal Dinamis:**
+  - **Pernikahan:** Garis horizontal dengan simbol `⚭`.
+  - **Garis Keturunan:** Garis ortogonal vertikal halus yang mengalir ke anak-anak dengan panah `↓`.
+- **Navigasi Lengkap:** Geser bebas (*pan*), perbesar/perkecil (*zoom*), peta mini (*minimap*), dan tombol **"Pusatkan Tampilan"**.
+
+### 2. Fitur Geser / Drag & Drop Posisi Kustom (Khusus Admin)
+- **Aman untuk Publik:** Pengunjung biasa hanya dapat melihat kanvas tanpa mengubah susunan tata letak bagan.
+- **Fleksibilitas Admin:** Admin dapat menggeser (*drag*) kartu anggota ke posisi mana pun di kanvas.
+- **Simpan Posisi Otomatis:** Koordinat posisi kustom (`custom_x`, `custom_y`) langsung tersimpan permanen di cloud database saat kartu dilepaskan.
+- **Tombol Tata Ulang Otomatis:** Admin dapat mengembalikan susunan kartu ke tata letak geometris otomatis kapan saja dengan 1 klik.
+
+### 3. Kalkulator Hubungan Kekerabatan Graf (BFS Algorithm)
+- **Pemilihan Langsung di Kanvas:** Klik langsung profil Orang A dan Orang B di kanvas silsilah, atau pilih melalui menu *dropdown*.
+- **Kalkulasi Akurat:** Mendeteksi hubungan darah dan pernikahan (Ayah, Ibu, Anak, Kakek, Nenek, Cucu, Buyut, Cicit, Paman/Bibi, Keponakan, Sepupu, Ipar, Mertua, Menantu).
+- **Breadcrumbs Alur Hubungan:** Memetakan alur penghubung langkah demi langkah (contoh: `Ridho` ➔ `Bapak` ➔ `Nenek`).
+
+### 4. Pencarian Cepat (*Instant Search Autocomplete*)
+- Kolom pencarian responsif di navbar dengan pencarian langsung.
+- Memilih hasil pencarian akan langsung menganimasikan kamera kanvas dan memusatkan fokus ke anggota tersebut secara halus.
+
+### 5. Drawer Rincian Biodata & Riwayat Hidup
+- Klik kartu anggota untuk membuka panel samping yang memuat riwayat hidup lengkap, kisah warisan keluarga, tempat/tanggal lahir, serta tautan cepat ke profil orang tua, pasangan, dan anak.
+
+### 6. Arsitektur Database SQLite Hybrid (Turso & Lokal)
+- **Cloud SQLite (Turso):** Berjalan di AWS Singapore (`libsql://...`) untuk deployment produksi di Vercel dengan latensi super rendah (< 30ms).
+- **Local Fallback:** Berjalan otomatis menggunakan file lokal SQLite (`data/family.db`) saat dijalankan secara offline di komputer pengembang.
+- **Cadangan Data Mandiri:** Dilengkapi tombol **"Ekspor Data"** dan **"Impor JSON"** untuk membuat file cadangan silsilah keluarga secara offline.
 
 ---
 
 ## 🎨 Tema Desain & Palet Warna
-- **Abu-abu (Zinc / Slate):** Warna latar belakang kanvas, kartu informasi, batas kontur yang tegas dan minimalis.
-- **Hitam Pekat (Charcoal / Black `#09090b` & `#18181b`):** Header atas, kartu statistik, bingkai avatar, dan tombol aksi tegas.
-- **Putih Bersih (`#ffffff`):** Latar belakang kartu profil anggota, drawer detail, dan kanvas utama.
-- **Orange Gelap (`#c2410c` & `#ea580c`):** Aksen penanda aktif, jalur hubungan silsilah yang disorot, ikon interaktif, dan tombol utama.
-- **Tipografi Terpadu:** Menggunakan font modern **Plus Jakarta Sans** di seluruh halaman.
+
+* **Abu-abu (Zinc / Slate):** Latar belakang kanvas bermotif grid titik, kartu biodata, dan kontur minimalis.
+* **Hitam Pekat (Charcoal `#09090b` & `#18181b`):** Header atas, kartu statistik utama, bingkai avatar, dan tombol aksi tegas.
+* **Putih Bersih (`#ffffff`):** Latar belakang kartu profil anggota, drawer detail, dan kanvas pohon silsilah.
+* **Orange Gelap (`#c2410c` & `#ea580c`):** Aksen penanda aktif, jalur kekerabatan yang disorot, ikon interaktif, dan tombol aksi utama.
+* **Tipografi Modern:** Menggunakan font terpadu **Plus Jakarta Sans** di seluruh antarmuka.
 
 ---
 
-## 🌟 Fitur Utama
+## 🛠️ Panduan Menjalankan Secara Lokal
 
-### 1. Kanvas Pohon Silsilah Interaktif (PRD Bagian 3.A)
-- **Node Profil Sirkuler:** Bingkai foto sirkuler dengan indikator gender, status kehidupan (Masih Hidup / Wafat), nama lengkap, nama panggilan, rentang tahun, dan domisili.
-- **Garis Konektor Ortogonal:**
-  - **Pernikahan:** Garis horizontal berlabel `⚭`.
-  - **Garis Keturunan:** Garis ortogonal vertikal halus yang mengalir ke anak-anak berpanah `↓`.
-- **Kontrol Navigasi:** Geser bebas (*pan*), perbesar/perkecil (*zoom*), peta mini (*minimap*), dan tombol **"Pusatkan Tampilan"**.
-- **Filter Generasi:** Tab tombol untuk menampilkan atau memfilter tampilan berdasarkan Generasi (Semua, Gen 1, Gen 2, Gen 3, Gen 4).
+### Prasyarat
+- **Node.js** (versi 18.x atau yang lebih baru)
+- **npm** atau **yarn**
 
-### 2. Panel Rincian Profil Anggota (Drawer) (PRD Bagian 3.B)
-- Klik anggota keluarga mana saja untuk membuka drawer rincian:
-  - Foto resolusi tinggi dan status kehidupan.
-  - Nama lengkap, nama panggilan, tempat & tanggal lahir, tanggal wafat.
-  - Kota asal & domisili saat ini.
-  - Posisi keluarga (misal: *"Anak ke-1 dari Soedirdjo & Siti Rahayu"*).
-  - Biografi dan catatan kisah keluarga.
-  - **Tautan Cepat Kerabat:** Klik Ayah, Ibu, Pasangan, Anak, atau Saudara Kandung untuk langsung menggeser fokus kamera ke anggota tersebut.
-  - Tombol pintas **"Cek Kekerabatan"**.
+### Langkah Instalasi
+1. Clone repositori ini:
+   ```bash
+   git clone https://github.com/Dw3ls/family-tree-app.git
+   cd family-tree-app
+   ```
 
-### 3. Penemu & Kalkulator Hubungan Kekerabatan (PRD Bagian 3.C)
-- **Pemilih 2 Orang:** Pilih Orang A dan Orang B langsung dari kanvas atau lewat menu dropdown pencarian.
-- **Mesin Algoritma Kekerabatan Graf:**
-  - Menghitung sebutan kekerabatan yang akurat (*Ayah, Ibu, Anak, Kakek, Nenek, Cucu, Kakek Buyut, Cicit, Paman/Bibi, Keponakan, Saudara Sepupu, Saudara Ipar, Mertua, Menantu*).
-  - Menampilkan rantai jalur silsilah langkah demi langkah (*breadcrumbs*).
-  - **Sorotan Visual pada Kanvas:** Jalur antara Orang A dan Orang B menyala dengan aksen orange gelap, sementara cabang keluarga yang tidak terkait otomatis diredupkan.
+2. Instal dependensi:
+   ```bash
+   npm install
+   ```
 
-### 4. Pencarian Cepat & Fokus Otomatis (PRD Bagian 3.D)
-- Kolom pencarian di navigasi atas dengan pencarian langsung (*real-time auto-complete*).
-- Menampilkan foto, nama, nama panggilan, dan kota.
-- Memilih hasil pencarian akan langsung mengarahkan kamera kanvas ke posisi orang tersebut.
+3. Konfigurasi Environment Variables:
+   Salin `.env.example` menjadi `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+   *(Secara default, jika URL Turso dikosongkan, aplikasi akan otomatis menggunakan database SQLite lokal di `data/family.db`).*
 
-### 5. Pengelolaan Data Silsilah (Mode Admin) (PRD Bagian 3.E)
-- **Keamanan:** Klik ikon gembok dan masukkan sandi demo `admin123`.
-- **CRUD & Relasi:** Tambah anggota baru, ubah rincian profil, unggah foto dari komputer, dan hapus data langsung tersimpan ke SQLite lokal `data/family.db`.
-- Dilengkapi tombol **"Pulihkan Data Asli"** untuk mereset ke data awal kapan saja.
+4. Jalankan server pengembang:
+   ```bash
+   npm run dev
+   ```
+   Buka browser di **`http://localhost:3000`**.
+
+5. Build untuk mode produksi:
+   ```bash
+   npm run build
+   npm run start
+   ```
 
 ---
 
-## 🚀 Menjalankan Aplikasi
-Aplikasi saat ini aktif berjalan di:
-```
-http://localhost:3000
-```
-Untuk menjalankan kembali di lain waktu:
-```bash
-npm run dev
-# atau mode produksi:
-npm run build && npm run start
-```
+## 🔐 Manajemen Mode Admin
+Untuk masuk ke Mode Admin:
+1. Klik tombol **Admin** di pojok kanan atas navbar.
+2. Masukkan kata sandi rahasia admin yang diatur pada variabel lingkungan `ADMIN_SECRET_KEY`.
+3. Setelah masuk, Anda memiliki hak akses penuh untuk menambah, mengedit foto/biodata, menggeser tata letak bagan, dan menghapus data silsilah.
+
+---
+
+## 📄 Lisensi
+Hak Cipta © 2026 Keluarga Besar Bani Lambri. Seluruh hak cipta dilindungi undang-undang.
+Dilisensikan di bawah [MIT License](LICENSE).
