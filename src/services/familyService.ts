@@ -1,5 +1,4 @@
 import { FamilyMember } from '../types/family';
-import { INITIAL_FAMILY_MEMBERS } from '../data/initialFamilyData';
 
 const LOCAL_STORAGE_KEY = 'family_tree_members_v2_id';
 const ADMIN_STORAGE_KEY = 'family_admin_session_token';
@@ -218,38 +217,7 @@ export const familyService = {
     } catch (e) {}
   },
 
-  // 5. Mengatur ulang ke data demo (POST /api/members/seed)
-  resetToDemo: async (): Promise<FamilyMember[]> => {
-    const token = familyService.getAdminToken();
-
-    try {
-      const res = await fetch('/api/members/seed', {
-        method: 'POST',
-        headers: {
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      });
-
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success && Array.isArray(json.data)) {
-          if (typeof window !== 'undefined') {
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(json.data));
-          }
-          return json.data;
-        }
-      }
-    } catch (e) {
-      console.warn('API error saat resetToDemo:', e);
-    }
-
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(LOCAL_STORAGE_KEY);
-    }
-    return INITIAL_FAMILY_MEMBERS;
-  },
-
-  // 6. Login Admin (POST /api/auth/login)
+  // 5. Login Admin (POST /api/auth/login)
   loginAdmin: async (password: string): Promise<boolean> => {
     try {
       const res = await fetch('/api/auth/login', {

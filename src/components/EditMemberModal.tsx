@@ -281,7 +281,7 @@ export const EditMemberModal: React.FC<EditMemberModalProps> = ({
                 </div>
 
                 <p className="text-[11px] text-zinc-500 leading-relaxed">
-                  Berkas foto akan otomatis disimpan ke direktori lokal <code className="bg-zinc-200 px-1 py-0.5 rounded font-mono text-zinc-800">public/uploads/</code> dan tautannya tersimpan di database SQLite lokal.
+                  Foto akan otomatis dikompresi agar hemat ukuran dan tersimpan secara permanen di database silsilah keluarga.
                 </p>
 
                 {uploadError && (
@@ -304,7 +304,7 @@ export const EditMemberModal: React.FC<EditMemberModalProps> = ({
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="contoh: Raden Soedirdjo Brotowardoyo"
+                placeholder="contoh: H. Ahmad Lambri"
                 className="w-full text-xs px-3 py-2 border border-zinc-300 rounded-xl focus:ring-1 focus:ring-zinc-900 outline-none"
               />
             </div>
@@ -317,7 +317,7 @@ export const EditMemberModal: React.FC<EditMemberModalProps> = ({
                 type="text"
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
-                placeholder="contoh: Eyang Dirjo / Pakdhe Bambang"
+                placeholder="contoh: Eyang / Bapak"
                 className="w-full text-xs px-3 py-2 border border-zinc-300 rounded-xl focus:ring-1 focus:ring-zinc-900 outline-none"
               />
             </div>

@@ -39,7 +39,11 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
   const memberMap = new Map(allMembers.map((m) => [m.id, m]));
   const father = member.father_id ? memberMap.get(member.father_id) : null;
   const mother = member.mother_id ? memberMap.get(member.mother_id) : null;
-  const spouse = member.spouse_id ? memberMap.get(member.spouse_id) : null;
+
+  // Pasangan (mendukung relasi dua arah maupun lebih dari satu pasangan)
+  const spouses = allMembers.filter(
+    (m) => m.id !== member.id && (m.id === member.spouse_id || m.spouse_id === member.id)
+  );
 
   // Anak-anak
   const children = allMembers.filter(
@@ -257,16 +261,23 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
             )}
 
             {/* Pasangan */}
-            {spouse && (
+            {spouses.length > 0 && (
               <div className="text-xs">
-                <span className="text-zinc-500 block mb-1.5 font-medium">Pasangan:</span>
-                <button
-                  onClick={() => onFocusMember(spouse.id)}
-                  className="px-2.5 py-1.5 rounded-lg bg-darkorange-50 hover:bg-darkorange-100 text-darkorange-950 border border-darkorange-200 flex items-center gap-1.5 transition"
-                >
-                  <Heart className="w-3 h-3 text-darkorange-700 fill-current" />
-                  <span className="font-semibold">{spouse.full_name}</span>
-                </button>
+                <span className="text-zinc-500 block mb-1.5 font-medium">
+                  Pasangan{spouses.length > 1 ? ` (${spouses.length})` : ''}:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {spouses.map((sp) => (
+                    <button
+                      key={sp.id}
+                      onClick={() => onFocusMember(sp.id)}
+                      className="px-2.5 py-1.5 rounded-lg bg-darkorange-50 hover:bg-darkorange-100 text-darkorange-950 border border-darkorange-200 flex items-center gap-1.5 transition"
+                    >
+                      <Heart className="w-3 h-3 text-darkorange-700 fill-current" />
+                      <span className="font-semibold">{sp.full_name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 

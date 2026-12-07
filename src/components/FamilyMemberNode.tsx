@@ -8,6 +8,7 @@ import { Heart, Sparkles, Pencil, Trash2, MapPin, GripHorizontal } from 'lucide-
 export const FamilyMemberNode = memo(({ data }: { data: FamilyNodeData }) => {
   const {
     member,
+    isMarried,
     isHighlighted,
     isDimmed,
     isSelectedA,
@@ -158,7 +159,7 @@ export const FamilyMemberNode = memo(({ data }: { data: FamilyNodeData }) => {
             >
               WAFAT
             </div>
-          ) : member.spouse_id ? (
+          ) : isMarried || member.spouse_id ? (
             <div
               title="Menikah"
               className="absolute -bottom-1 -right-1 bg-darkorange-700 text-white p-1 rounded-full border-2 border-white shadow-xs"

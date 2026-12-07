@@ -291,8 +291,8 @@ export const localDb = {
           INSERT OR REPLACE INTO family_members (
             id, full_name, nickname, gender, birth_place, birth_date, death_date,
             origin_city, current_city, bio, photo_url, father_id, mother_id, spouse_id,
-            generation, family_position, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+            generation, family_position, custom_x, custom_y, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
         `,
         args: [
           m.id || `member-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
@@ -311,6 +311,8 @@ export const localDb = {
           m.spouse_id || null,
           m.generation || 1,
           m.family_position || null,
+          m.custom_x !== undefined ? m.custom_x : null,
+          m.custom_y !== undefined ? m.custom_y : null,
           now,
           now,
         ],

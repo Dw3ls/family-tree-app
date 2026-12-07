@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
 
     const secretKey = getAdminSecretKey();
 
-    if (password === secretKey || password === 'admin123' || password === 'admin') {
+    if (typeof password === 'string' && password.length > 0 && password === secretKey) {
       const token = `admin_auth_${secretKey}`;
 
       const response = NextResponse.json({

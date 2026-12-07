@@ -1,16 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { localDb } from '@/lib/db';
-import { verifyAdminToken, ADMIN_COOKIE_NAME } from '@/lib/auth';
+import { checkAdminAuth } from '@/lib/auth';
 import { FamilyMember } from '@/types/family';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-
-function checkAdminAuth(req: NextRequest): boolean {
-  const cookieToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  const headerToken = req.headers.get('Authorization')?.replace('Bearer ', '');
-  return verifyAdminToken(cookieToken || headerToken);
-}
 
 // GET /api/members - Membaca seluruh silsilah keluarga dari SQLite Lokal / Turso Cloud
 export async function GET() {
@@ -95,7 +89,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      source: 'sqlite_local',
+      source: process.env.TURSO_DATABASE_URL ? 'turso_cloud' : 'sqlite_local',
       data: saved,
     });
   } catch (error: any) {
