@@ -10,9 +10,9 @@ const jakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Silsilah Keluarga Besar | Visualisasi Pohon Keluarga & Kalkulator Kekerabatan',
+  title: 'Keluarga Besar Bani Lambri | Silsilah Keluarga & Kalkulator Kekerabatan',
   description:
-    'Aplikasi web interaktif untuk memvisualisasikan silsilah garis keturunan keluarga besar lintas generasi dengan kalkulasi hubungan kekerabatan otomatis.',
+    'Aplikasi web interaktif untuk memvisualisasikan silsilah garis keturunan Keluarga Besar Bani Lambri lintas generasi dengan kalkulasi hubungan kekerabatan otomatis.',
 };
 
 export default function RootLayout({

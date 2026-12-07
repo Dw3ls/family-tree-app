@@ -42,15 +42,14 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 rounded-md bg-zinc-800 text-darkorange-300 text-[10px] font-bold tracking-wider uppercase border border-zinc-700">
-                Garis Keturunan Keluarga Besar Soedirdjo
+                Keluarga Besar Bani Lambri
               </span>
-              <span className="text-zinc-400 text-xs">Mulai 1936</span>
             </div>
             <h1 className="text-lg sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
               <span>Bagan Silsilah Interaktif & Kalkulator Kekerabatan</span>
             </h1>
             <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl mt-1 leading-relaxed">
-              Jelajahi empat generasi silsilah keluarga, pelajari riwayat asal-usul tiap anggota, dan hitung hubungan kekerabatan secara langsung tanpa memerlukan login.
+              Jelajahi lintas generasi silsilah keluarga, pelajari riwayat asal-usul tiap anggota, dan hitung hubungan kekerabatan secara langsung tanpa memerlukan login.
             </p>
           </div>
 
@@ -106,7 +105,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
                   {totalGenerations} Generasi
                 </div>
                 <div className="text-[11px] text-zinc-400 mt-1">
-                  Tahun 1936 hingga Kini
+                  Lintas Generasi Keluarga
                 </div>
               </div>
             </div>

@@ -30,6 +30,7 @@ interface NavbarProps {
   onExportData: () => void;
   onImportData: (members: FamilyMember[]) => void;
   onResetLayout?: () => void;
+  dbError?: string | null;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -46,6 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onExportData,
   onImportData,
   onResetLayout,
+  dbError,
 }) => {
   const jsonFileInputRef = useRef<HTMLInputElement>(null);
 
@@ -183,13 +185,23 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           {/* Indikator Status Autosave Cloud */}
-          <div
-            className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-50 border border-zinc-200 text-zinc-700 text-[11px] font-semibold"
-            title="Setiap penambahan, pengeditan, atau penghapusan anggota otomatis tersimpan langsung ke database cloud"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="hidden lg:inline">Autosave Cloud</span>
-          </div>
+          {dbError ? (
+            <div
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold"
+              title={dbError}
+            >
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+              <span className="hidden lg:inline">Cloud Terputus</span>
+            </div>
+          ) : (
+            <div
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-50 border border-zinc-200 text-zinc-700 text-[11px] font-semibold"
+              title="Setiap penambahan, pengeditan, atau penghapusan anggota otomatis tersimpan langsung ke database cloud"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="hidden lg:inline">Autosave Cloud</span>
+            </div>
+          )}
 
           {/* Mode Admin (Kunci / Buka) */}
           {isAdminMode ? (

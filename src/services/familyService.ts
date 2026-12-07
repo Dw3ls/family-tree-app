@@ -22,25 +22,32 @@ export const familyService = {
   },
 
   // 1. Mengambil seluruh data anggota keluarga (GET /api/members)
-  getMembers: async (): Promise<{ members: FamilyMember[]; source: string }> => {
+  getMembers: async (): Promise<{ members: FamilyMember[]; source: string; error?: string }> => {
+    let apiErrorMessage: string | undefined;
+
     try {
-      const res = await fetch('/api/members', {
+      const res = await fetch(`/api/members?_t=${Date.now()}`, {
         method: 'GET',
         cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache',
+          Pragma: 'no-cache',
+        },
       });
 
-      if (res.ok) {
-        const json = await res.json();
-        // Selalu prioritaskan data dari server, bahkan jika array kosong []
-        if (json.success && Array.isArray(json.data)) {
-          if (typeof window !== 'undefined') {
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(json.data));
-          }
-          return { members: json.data, source: json.source || 'api' };
+      const json = await res.json().catch(() => null);
+
+      if (res.ok && json?.success && Array.isArray(json.data)) {
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(json.data));
         }
+        return { members: json.data, source: json.source || 'api' };
       }
-    } catch (e) {
+
+      apiErrorMessage = json?.message || `Server merespons dengan status ${res.status}`;
+    } catch (e: any) {
       console.warn('Gagal memanggil API backend, beralih ke cache lokal:', e);
+      apiErrorMessage = 'Tidak dapat terhubung ke server database.';
     }
 
     // Fallback cadangan dari localStorage hanya jika koneksi ke server gagal total
@@ -49,8 +56,8 @@ export const familyService = {
         const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) {
-            return { members: parsed, source: 'local_cache' };
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return { members: parsed, source: 'local_cache', error: apiErrorMessage };
           }
         }
       } catch (err) {
@@ -58,7 +65,7 @@ export const familyService = {
       }
     }
 
-    return { members: [], source: 'empty' };
+    return { members: [], source: 'empty', error: apiErrorMessage };
   },
 
   // 2. Menambah anggota keluarga baru (POST /api/members)

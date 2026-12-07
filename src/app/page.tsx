@@ -14,7 +14,7 @@ import { RelationshipFinderBar } from '../components/RelationshipFinderBar';
 import { EditMemberModal } from '../components/EditMemberModal';
 import { AdminLoginModal } from '../components/AdminLoginModal';
 import { ToastContainer, ToastMessage } from '../components/Toast';
-import { UserPlus, Sparkles, Database } from 'lucide-react';
+import { UserPlus, Sparkles, Database, AlertTriangle, RefreshCw } from 'lucide-react';
 
 function FamilyTreeMain() {
   const { setCenter, fitView } = useReactFlow();
@@ -22,6 +22,7 @@ function FamilyTreeMain() {
   // State data silsilah keluarga (dimulai bersih tanpa data dummy bawaan)
   const [members, setMembers] = useState<FamilyMember[]>([]);
   const [isLoadingData, setIsLoadingData] = useState(true);
+  const [dbError, setDbError] = useState<string | null>(null);
 
   // State antarmuka (UI)
   const [selectedDrawerMember, setSelectedDrawerMember] = useState<FamilyMember | null>(null);
@@ -63,29 +64,38 @@ function FamilyTreeMain() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isEditModalOpen, isAdminLoginOpen, selectedDrawerMember]);
 
-  // Muat data langsung dari database SQLite lokal saat awal membuka web
-  useEffect(() => {
-    async function loadData() {
-      setIsLoadingData(true);
-      try {
-        const { members: remoteMembers } = await familyService.getMembers();
-        if (remoteMembers) {
-          setMembers(remoteMembers);
+  // Muat data langsung dari database Cloud / SQLite saat awal membuka web
+  const fetchLatestMembers = useCallback(async () => {
+    setIsLoadingData(true);
+    try {
+      const { members: remoteMembers, source, error } = await familyService.getMembers();
+      if (remoteMembers) {
+        setMembers(remoteMembers);
+      }
+      if (error) {
+        setDbError(error);
+        if (source === 'local_cache') {
+          showToast('Koneksi database cloud terputus. Menampilkan data cadangan perangkat ini.', 'error');
+        } else {
+          showToast(error, 'error');
         }
-      } catch (err) {
-        console.warn('Gagal memuat dari database lokal:', err);
-      } finally {
-        setIsLoadingData(false);
+      } else {
+        setDbError(null);
       }
-
-      // Periksa status login admin
-      const isAdmin = await familyService.checkAdminStatus();
-      if (isAdmin) {
-        setIsAdminMode(true);
-      }
+    } catch (err) {
+      console.warn('Gagal memuat dari database:', err);
+      setDbError('Gagal memuat data dari server database.');
+    } finally {
+      setIsLoadingData(false);
     }
-    loadData();
-  }, []);
+  }, [showToast]);
+
+  useEffect(() => {
+    fetchLatestMembers();
+    familyService.checkAdminStatus().then((isAdmin) => {
+      if (isAdmin) setIsAdminMode(true);
+    });
+  }, [fetchLatestMembers]);
 
   // Ekspor cadangan data JSON
   const handleExportData = useCallback(() => {
@@ -393,6 +403,7 @@ function FamilyTreeMain() {
         onExportData={handleExportData}
         onImportData={handleImportData}
         onResetLayout={handleResetLayout}
+        dbError={dbError}
       />
 
       {/* Banner Silsilah Keluarga */}
@@ -412,7 +423,33 @@ function FamilyTreeMain() {
         {isLoadingData ? (
           <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-100/60 gap-3">
             <div className="w-8 h-8 rounded-full border-2 border-zinc-900 border-t-darkorange-700 animate-spin" />
-            <span className="text-xs font-semibold text-zinc-600">Memuat Silsilah dari Database Lokal...</span>
+            <span className="text-xs font-semibold text-zinc-600">Memuat Silsilah Keluarga...</span>
+          </div>
+        ) : members.length === 0 && dbError ? (
+          /* Error State Koneksi Database Cloud Terputus */
+          <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-100/60 p-6 text-center">
+            <div className="max-w-md w-full bg-white p-8 rounded-3xl border border-red-200 shadow-soft-lg flex flex-col items-center animate-scaleIn">
+              <div className="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center text-red-600 mb-4 border border-red-200 shadow-xs">
+                <AlertTriangle className="w-8 h-8" />
+              </div>
+
+              <h3 className="text-lg font-bold text-zinc-900">
+                Koneksi Database Cloud Terputus
+              </h3>
+              <p className="text-xs text-zinc-600 mt-2 leading-relaxed">
+                {dbError}
+              </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row items-center gap-2.5 w-full">
+                <button
+                  onClick={fetchLatestMembers}
+                  className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-soft-sm transition"
+                >
+                  <RefreshCw className="w-4 h-4 text-darkorange-400" />
+                  <span>Coba Muat Ulang</span>
+                </button>
+              </div>
+            </div>
           </div>
         ) : members.length === 0 ? (
           /* Empty State Bersih Tanpa Data Dummy */

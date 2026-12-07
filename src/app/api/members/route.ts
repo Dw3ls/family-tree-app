@@ -3,6 +3,9 @@ import { localDb } from '@/lib/db';
 import { verifyAdminToken, ADMIN_COOKIE_NAME } from '@/lib/auth';
 import { FamilyMember } from '@/types/family';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 function checkAdminAuth(req: NextRequest): boolean {
   const cookieToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
   const headerToken = req.headers.get('Authorization')?.replace('Bearer ', '');
@@ -14,17 +17,36 @@ export async function GET() {
   try {
     const isTurso = Boolean(process.env.TURSO_DATABASE_URL);
     const members = await localDb.getAllMembers();
-    return NextResponse.json({
-      success: true,
-      source: isTurso ? 'turso_cloud' : 'sqlite_local',
-      database: isTurso ? 'Turso Cloud (AWS Singapore)' : 'data/family.db',
-      data: members,
-    });
-  } catch (error: any) {
-    console.error('Error saat membaca SQLite lokal:', error);
     return NextResponse.json(
-      { success: false, message: 'Gagal membaca data dari database lokal.', error: error.message },
-      { status: 500 }
+      {
+        success: true,
+        source: isTurso ? 'turso_cloud' : 'sqlite_local',
+        database: isTurso ? 'Turso Cloud (AWS Singapore)' : 'data/family.db',
+        data: members,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        },
+      }
+    );
+  } catch (error: any) {
+    console.error('Error saat membaca database:', error);
+    const isAuthError = String(error?.message || '').includes('401');
+    return NextResponse.json(
+      {
+        success: false,
+        message: isAuthError
+          ? 'Token akses database Turso (TURSO_AUTH_TOKEN) telah kedaluwarsa atau tidak valid. Harap perbarui token di Turso (pilih Expiration: Never) dan Vercel.'
+          : 'Gagal membaca data dari database server.',
+        error: error.message,
+      },
+      {
+        status: 500,
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        },
+      }
     );
   }
 }
