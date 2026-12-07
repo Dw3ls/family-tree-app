@@ -374,7 +374,7 @@ function FamilyTreeMain() {
   );
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-zinc-50 text-zinc-900 font-sans">
+    <div className="flex flex-col h-screen supports-[height:100dvh]:h-[100dvh] w-full overflow-hidden bg-zinc-50 text-zinc-900 font-sans">
       {/* Toast Notification Container */}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
@@ -419,7 +419,7 @@ function FamilyTreeMain() {
       />
 
       {/* Area Kanvas Silsilah Interaktif */}
-      <main className="flex-1 relative w-full h-full overflow-hidden">
+      <main className="flex-1 min-h-0 relative w-full overflow-hidden">
         {isLoadingData ? (
           <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-100/60 gap-3">
             <div className="w-8 h-8 rounded-full border-2 border-zinc-900 border-t-darkorange-700 animate-spin" />

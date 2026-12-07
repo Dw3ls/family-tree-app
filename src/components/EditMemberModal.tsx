@@ -197,30 +197,31 @@ export const EditMemberModal: React.FC<EditMemberModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-3xl shadow-2xl border border-zinc-200 w-full max-w-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-zinc-200 w-full max-w-2xl overflow-hidden my-2 sm:my-8">
         {/* Header Modal */}
-        <div className="px-6 py-4 bg-zinc-950 text-white flex items-center justify-between border-b border-zinc-800">
-          <div className="flex items-center gap-2">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-zinc-950 text-white flex items-center justify-between gap-2 border-b border-zinc-800">
+          <div className="flex items-center gap-2 min-w-0">
             {isEditing ? (
-              <Save className="w-5 h-5 text-darkorange-400" />
+              <Save className="w-4 h-4 sm:w-5 sm:h-5 text-darkorange-400 shrink-0" />
             ) : (
-              <UserPlus className="w-5 h-5 text-darkorange-400" />
+              <UserPlus className="w-4 h-4 sm:w-5 sm:h-5 text-darkorange-400 shrink-0" />
             )}
-            <h3 className="font-bold text-sm sm:text-base">
+            <h3 className="font-bold text-sm sm:text-base truncate">
               {isEditing ? `Ubah Data: ${member?.full_name}` : 'Tambah Anggota Keluarga Baru'}
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Form Modal */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 max-h-[82dvh] overflow-y-auto">
           {/* Bagian Unggah Foto Profil (Langsung Tersimpan di SQLite / Disk Lokal) */}
           <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
             <label className="text-xs font-bold text-zinc-900 block mb-2">
@@ -501,7 +502,7 @@ export const EditMemberModal: React.FC<EditMemberModalProps> = ({
           </div>
 
           {/* Tombol Aksi Bawah */}
-          <div className="pt-3 border-t border-zinc-200 flex items-center justify-between">
+          <div className="pt-3 border-t border-zinc-200 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
             {isEditing && onDelete ? (
               <button
                 type="button"
@@ -511,26 +512,26 @@ export const EditMemberModal: React.FC<EditMemberModalProps> = ({
                     onClose();
                   }
                 }}
-                className="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold flex items-center gap-1.5 transition"
+                className="px-3.5 py-2.5 sm:py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold flex items-center justify-center gap-1.5 transition"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                Hapus Anggota
+                <span>Hapus Anggota</span>
               </button>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition"
+                className="flex-1 sm:flex-initial px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold text-zinc-600 hover:bg-zinc-100 border border-zinc-200 sm:border-transparent transition"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-darkorange-700 hover:bg-darkorange-800 text-white text-xs font-bold shadow-soft-sm flex items-center gap-1.5 transition"
+                className="flex-1 sm:flex-initial justify-center px-5 py-2.5 sm:py-2 rounded-xl bg-darkorange-700 hover:bg-darkorange-800 text-white text-xs font-bold shadow-soft-sm flex items-center gap-1.5 transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isEditing ? 'Simpan Perubahan' : 'Simpan Anggota Baru'}</span>

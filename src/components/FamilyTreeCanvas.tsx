@@ -55,7 +55,7 @@ export const FamilyTreeCanvasInner: React.FC<FamilyTreeCanvasProps> = ({
   );
 
   return (
-    <div className="relative w-full h-full min-h-[640px] bg-zinc-100/60 select-none overflow-hidden">
+    <div className="relative w-full h-full min-h-0 bg-zinc-100/60 select-none overflow-hidden">
       <ReactFlow
         nodes={currentNodes}
         edges={edges}
@@ -85,7 +85,7 @@ export const FamilyTreeCanvasInner: React.FC<FamilyTreeCanvasProps> = ({
         <Controls
           position="bottom-left"
           showInteractive={false}
-          className="!bg-white !rounded-2xl !shadow-soft-md !border !border-zinc-200 !overflow-hidden !p-1"
+          className="!m-3 sm:!m-4 !bg-white !rounded-2xl !shadow-soft-md !border !border-zinc-200 !overflow-hidden !p-1"
         />
 
         {/* MiniMap Kanan Atas */}
@@ -104,18 +104,18 @@ export const FamilyTreeCanvasInner: React.FC<FamilyTreeCanvasProps> = ({
 
         {/* Notifikasi Mode Cek Kekerabatan Kiri Atas */}
         {isRelationshipMode && (
-          <Panel position="top-left" className="!m-4">
-            <div className="bg-zinc-900 text-white px-3.5 py-2 rounded-2xl shadow-soft-md flex items-center gap-2 text-xs font-medium border border-zinc-700">
-              <Sparkles className="w-4 h-4 text-darkorange-400" />
-              <span>
+          <Panel position="top-left" className="!m-2.5 sm:!m-4 max-w-[calc(100dvw-1.25rem)]">
+            <div className="bg-zinc-900 text-white px-3 py-2 rounded-2xl shadow-soft-md flex items-center gap-2 text-[11px] sm:text-xs font-medium border border-zinc-700">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-darkorange-400 shrink-0" />
+              <span className="leading-snug">
                 Pilih 2 anggota pada bagan pohon untuk menghitung hubungan kekerabatan
               </span>
             </div>
           </Panel>
         )}
 
-        {/* Legenda Bagan Silsilah Bawah */}
-        <Panel position="bottom-center" className="!mb-3 hidden sm:flex">
+        {/* Legenda Bagan Silsilah Bawah (Hanya di Layar Lebar agar tidak menumpuk tombol mobile) */}
+        <Panel position="bottom-center" className="!mb-3 hidden lg:flex">
           <div className="bg-white px-4 py-2 rounded-full shadow-soft-sm border border-zinc-200 flex items-center gap-5 text-[11px] font-medium text-zinc-600">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-800" />

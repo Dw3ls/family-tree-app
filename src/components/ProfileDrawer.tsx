@@ -63,9 +63,16 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
   const isDeceased = Boolean(member.death_date);
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl border-l border-zinc-200 flex flex-col transform transition-transform duration-250 ease-out">
-      {/* Header Drawer Atas */}
-      <div className="relative h-32 bg-zinc-950 p-6 flex justify-between items-start text-white border-b border-zinc-800">
+    <>
+      {/* Backdrop penutup otomatis saat mengetuk area luar di layar HP */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px] sm:hidden"
+        aria-hidden="true"
+      />
+      <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md max-h-[100dvh] bg-white shadow-2xl border-l border-zinc-200 flex flex-col transform transition-transform duration-250 ease-out">
+        {/* Header Drawer Atas */}
+        <div className="relative h-28 sm:h-32 bg-zinc-950 p-4 sm:p-6 flex justify-between items-start text-white border-b border-zinc-800 shrink-0">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-md bg-zinc-800 text-zinc-200 text-xs font-semibold tracking-wide uppercase border border-zinc-700">
             Generasi ke-{member.generation || 1}
@@ -91,9 +98,9 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
       </div>
 
       {/* Foto & Rangkuman Profil Utama */}
-      <div className="px-6 relative -mt-14 pb-4 border-b border-zinc-100 bg-white">
-        <div className="flex items-end justify-between">
-          <div className="w-24 h-24 rounded-full p-1 bg-white shadow-soft-lg">
+      <div className="px-4 sm:px-6 relative -mt-12 sm:-mt-14 pb-4 border-b border-zinc-100 bg-white shrink-0">
+        <div className="flex items-end justify-between gap-2">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-white shadow-soft-lg shrink-0">
             <div className="w-full h-full rounded-full overflow-hidden bg-zinc-100 border-2 border-zinc-200">
               {member.photo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -159,7 +166,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
       </div>
 
       {/* Rincian Konten (Scrollable) */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-5">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
         {/* Kisi Info Vital */}
         <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 text-xs">
           <div>
@@ -325,5 +332,6 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
         </div>
       </div>
     </div>
+    </>
   );
 };
